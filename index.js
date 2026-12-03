@@ -36,5 +36,4 @@ app.post("/api/surrender", (req,res)=>{
   const game=games.get(id); if(!game) return res.status(404).json({error:"Игра не найдена."});
   game.finished=true; res.json({game});
 });
-app.use(express.static("dist"));
-app.listen(PORT,()=>console.log(`API listening on ${PORT}; dictionary entries: ${Object.values(dict).reduce((a,b)=>a+b.length,0)}`));
+export default app;
